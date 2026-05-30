@@ -1,0 +1,244 @@
+$bg-main: #2c2c2c;
+$bg-card: #2f2f2f;
+$accent-color: #34a873;
+$text-main: #f3f4f4;
+$text-muted: #a3a3a3;
+$danger-color: #ff6b6b;
+
+:host {
+  display: block;
+  height: 100%;
+  background: $bg-main;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+ion-header,
+ion-toolbar {
+  display: none;
+}
+
+ion-content.login-content {
+  --background: #{$bg-main};
+  --color: #{$text-main};
+  --padding-top: 0;
+  --padding-bottom: 0;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+ion-content.login-content::part(scroll) {
+  height: 100%;
+  padding: 0;
+}
+
+.auth-container {
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: $bg-main;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: $bg-main;
+  border: none;
+  border-radius: 18px;
+  padding: 20px 16px 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.brand-container {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding: 0 0 20px;
+  gap: 0;
+}
+
+.brand-logo-t {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  transform: translateY(4px);
+}
+
+.brand-text {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $text-main;
+  letter-spacing: 0;
+}
+
+.auth-header {
+  text-align: left;
+  margin-bottom: 22px;
+}
+
+.auth-title {
+  margin: 0 0 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: $text-main;
+  letter-spacing: 0.3px;
+  line-height: 1.15;
+}
+
+.auth-subtitle {
+  margin: 0;
+  color: $text-muted;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.mode-switch {
+  display: flex;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(243, 244, 244, 0.08);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 22px;
+}
+
+.mode-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: $text-muted;
+  padding: 12px 10px;
+  border-radius: 10px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &.active {
+    background: $accent-color;
+    color: $text-main;
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  color: $text-main;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.custom-input {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.native-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: $text-main;
+  font-size: 0.95rem;
+  font-family: "Poppins", sans-serif;
+  padding: 0;
+  caret-color: $accent-color;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+
+  &:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 100px rgba(255, 255, 255, 0.05) inset;
+    -webkit-text-fill-color: $text-main;
+  }
+}
+
+.field-error {
+  margin: 0 4px;
+  color: $danger-color;
+  font-size: 0.82rem;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 52px;
+  margin-top: 6px;
+  background-color: $accent-color;
+  color: $text-main;
+  border: none;
+  border-radius: 12px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(52, 168, 115, 0.28);
+  transition: background 0.2s ease;
+
+  &:active {
+    background-color: #2d945f;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-container {
+    padding: 20px 14px;
+  }
+
+  .auth-card {
+    padding: 18px 14px 22px;
+    border-radius: 16px;
+  }
+
+  .brand-container {
+    padding-bottom: 18px;
+  }
+
+  .auth-title {
+    font-size: 1.35rem;
+  }
+
+  .auth-subtitle {
+    font-size: 0.93rem;
+  }
+
+  .mode-btn {
+    font-size: 0.9rem;
+    padding: 11px 8px;
+  }
+}
